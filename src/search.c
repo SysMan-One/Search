@@ -1,6 +1,6 @@
 #define	__MODULE__	"SEARCH"
-#define	__IDENT__	"X.01-33ECO03"
-#define	__REV__		"1.33.3"
+#define	__IDENT__	"X.01-33ECO04"
+#define	__REV__		"1.33.4"
 
 /*
 **++
@@ -127,6 +127,14 @@
 **		other module carries the revision of that module, as usual.
 **
 **  MODIFICATION HISTORY:
+**
+**	X.01-33ECO04	29-NOV-2026	RRL
+**		The numbers of /THREADS, /CONTINUE and /WINDOW are scanned by
+**		$SCAN_FAO of StarLet 1.9.1 (SRCH$CVTNUM, srchnum.c), not taken by
+**		strtoul(, , 0).  The base-0 language is kept (decimal, octal "010",
+**		hexadecimal "0x10"); refused as an invalid qualifier value are "+3", " 3", "3x",
+**		"0x", "08", and a number of 2**32 or more (/THREADS=4294967297 was 1).
+**		StarLet 1.9.1 is required.
 **
 **	X.01-33ECO03	13-NOV-2026	RRL
 **		The product: the first one released with Debian packages
@@ -1023,9 +1031,7 @@ int		l_wincnt = 0;
 			{
 			__util$asc2str(&l_val, l_str);
 
-			a_ctx->threads	= (unsigned) strtoul(l_str, NULL, 0);
-
-			if ( !a_ctx->threads || (a_ctx->threads > SEARCH$K_MAXTHREADS) )
+			if ( !(1 & srch$cvtnum($ASCLEN(&l_val), $ASCPTR(&l_val), 1, SEARCH$K_MAXTHREADS, &a_ctx->threads, NULL)) )
 				return	$SRCHMSG(SEARCH$_IVQUAL, l_str, "THREADS");
 			}
 		}
@@ -1039,9 +1045,7 @@ int		l_wincnt = 0;
 			{
 			__util$asc2str(&l_val, l_str);
 
-			a_ctx->contint	= (unsigned) strtoul(l_str, NULL, 0);
-
-			if ( !a_ctx->contint || (a_ctx->contint > SEARCH$K_MAXCONT) )
+			if ( !(1 & srch$cvtnum($ASCLEN(&l_val), $ASCPTR(&l_val), 1, SEARCH$K_MAXCONT, &a_ctx->contint, NULL)) )
 				return	$SRCHMSG(SEARCH$_IVQUAL, l_str, "CONTINUE");
 			}
 		}
@@ -1084,9 +1088,7 @@ int		l_wincnt = 0;
 			{
 			__util$asc2str(&l_val, l_str);
 
-			l_win [l_wincnt]	= (unsigned) strtoul(l_str, NULL, 0);
-
-			if ( l_win [l_wincnt] > SEARCH$K_MAXWIN )
+			if ( !(1 & srch$cvtnum($ASCLEN(&l_val), $ASCPTR(&l_val), 0, SEARCH$K_MAXWIN, &l_win [l_wincnt], NULL)) )
 				return	$SRCHMSG(SEARCH$_IVQUAL, l_str, "WINDOW");
 
 			l_wincnt++;

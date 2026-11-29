@@ -606,6 +606,11 @@ int	srch$cvttim	(const char *a_str, fao_time_t *a_time);
 int	srch$msec	(uint64_t *a_msec);
 
 /*
+**  SRCHNUM.C - the number of a qualifier value, scanned by $SCAN_FAO.
+*/
+int	srch$cvtnum	(size_t a_len, const char *a_str, uint32_t a_lo, uint32_t a_hi, uint32_t *a_val, size_t *a_pos);
+
+/*
 **  SRCHFIL.C - the file selection: expansion of a file specification, the
 **  tree walk below "..." and the /EXCLUDE, /SINCE, /BEFORE filters.
 */

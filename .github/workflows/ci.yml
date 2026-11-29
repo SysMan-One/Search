@@ -23,6 +23,8 @@
 #
 #       MODIFICATION HISTORY:
 #
+#               29-NOV-2026     RRL     X.01-33ECO04 : STARLET_REF 25ff54a = StarLet 1.9.1 ($SCAN_FAO).
+#
 #               12-NOV-2026     RRL     X.01-33ECO02 : STARLET_REF fde1672 = tag v1.7.3
 #                                       (was 7e910f8, which is v1.7.2-3, three CI
 #                                       commits past 1.7.2); 1.7.3 carries the code
@@ -59,7 +61,7 @@ permissions:
 
 #	The pinned commits of StarLet and HELP - moved by hand, after a check
 env:
-  STARLET_REF: fde1672f770155df542b8b909fa3b9470f642044     # StarLet 1.7.3 (tag v1.7.3)
+  STARLET_REF: 25ff54afb32e38e3f32c7683781072cc10b25e11     # StarLet 1.9.1
   VHELP_REF: 9f89cd6277a4d785978aa8e9202d4782e7dce5e5     # HELP X.01-38ECO01
 
 jobs:

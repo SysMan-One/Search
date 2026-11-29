@@ -188,7 +188,7 @@ consumed as installed CMake packages:
 
 | package | target | required |
 |---|---|---|
-| `StarLet` (UTILITY$ROUTINES) 1.4.6+ | `StarLet::starlet` | yes |
+| `StarLet` (UTILITY$ROUTINES) 1.9.1+ | `StarLet::starlet` | yes |
 | `HELP` | `HELP::help`, `HELP::helptran`, `help_add_library()` | no |
 
     cmake -S . -B build -DCMAKE_PREFIX_PATH=/where/they/were/installed

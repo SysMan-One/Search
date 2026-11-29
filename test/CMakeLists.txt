@@ -37,3 +37,11 @@ if ( TARGET searchlib AND HELP_EXECUTABLE )
 			HLB_DIR=${CMAKE_CURRENT_BINARY_DIR}/..
 			sh ${CMAKE_CURRENT_SOURCE_DIR}/helplib.sh)
 endif()
+
+#
+#	29-NOV-2026 RRL: the differential test of SRCH$CVTNUM (srchnum.c) against the strtoul() it replaced.
+#
+add_executable(cvtnum cvtnum.c ${CMAKE_CURRENT_SOURCE_DIR}/../src/srchnum.c)
+target_include_directories(cvtnum PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../include)
+target_link_libraries(cvtnum PRIVATE StarLet::starlet)
+add_test(NAME cvtnum COMMAND cvtnum)

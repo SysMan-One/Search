@@ -13,6 +13,10 @@
 #
 #	MODIFICATION HISTORY:
 #
+#		29-NOV-2026	RRL	X-29 : StarLet 1.9.1 or later is required ($SCAN_FAO);
+#					src/srchnum.c, the numbers of /THREADS, /CONTINUE and
+#					/WINDOW, and its test test/cvtnum.c.
+#
 #		13-NOV-2026	RRL	X-28 : Release packaging.  CPACK makes the
 #					Debian package search_<aa.bb.cc>_<arch>.deb
 #					(section utils, the prefix of the
@@ -366,7 +370,7 @@ endif()
 #	Point at it with -DCMAKE_PREFIX_PATH=<where StarLet was installed>
 #	when it does not sit in a default place.
 #
-find_package(StarLet 1.0 REQUIRED CONFIG)
+find_package(StarLet 1.9.1 REQUIRED CONFIG)
 
 message(STATUS "SEARCH: StarLet ${StarLet_VERSION} from ${StarLet_DIR}")
 
@@ -382,6 +386,7 @@ add_executable(search
 	src/srchfil.c
 	src/srchmat.c
 	src/srchthr.c
+	src/srchnum.c
 	src/srchhlp.c)
 
 find_package(Threads REQUIRED)
